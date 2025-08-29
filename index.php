@@ -60,7 +60,11 @@ $result=mysqli_query($conn,$sql);
                             <td><?=$row['id']?></td>
                             <td><?=$row['title']?></td>
                             <td>
-                                <a href="#" class="btn btn-danger"><i class="fa-solid fa-trash-can"></i> </a>
+                                <form action="handlers/delete.php" class="" method="post">
+                                    <input type="hidden" name="task_id" value="<?=$row['id']?>">
+                                    <button type="submit" class=" btn btn-danger d-flex-inline "><i
+                                            class="fa-solid fa-trash-can"></i></button>
+                                </form>
                                 <a href="#" class="btn btn-info"><i class="fa-solid fa-edit"></i> </a>
                             </td>
                         </tr>
