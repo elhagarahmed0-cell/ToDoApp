@@ -42,16 +42,4 @@
 // close connect on database
     mysqli_close($conn);
 
-
-
-
-
-
-
-
-
-
-
-echo "<pre>";
-var_dump($conn);
 ?>
