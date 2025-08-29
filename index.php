@@ -1,5 +1,18 @@
 <?php
 session_start();
+
+include("database/config.php");
+// connect database  
+$conn = mysqli_connect(DB_SERVER, DB_USER, DB_PASSWORD, DB_NAME);
+// check on connection
+if (!$conn) {
+    echo "connect error" . mysqli_connect_error();
+}
+$sql="SELECT * FROM tasks ORDER BY id DESC";
+
+$result=mysqli_query($conn,$sql);
+
+// print_r(mysqli_fetch_assoc($result));
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -42,15 +55,16 @@ session_start();
                         </tr>
                     </thead>
                     <tbody>
+                        <?php while($row=mysqli_fetch_assoc($result)):?>
                         <tr>
-                            <td>1</td>
-                            <td>New Task</td>
+                            <td><?=$row['id']?></td>
+                            <td><?=$row['title']?></td>
                             <td>
                                 <a href="#" class="btn btn-danger"><i class="fa-solid fa-trash-can"></i> </a>
                                 <a href="#" class="btn btn-info"><i class="fa-solid fa-edit"></i> </a>
                             </td>
                         </tr>
-
+                        <?php endwhile?>
                     </tbody>
                 </table>
             </div>
