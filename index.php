@@ -6,7 +6,7 @@ include("database/config.php");
 $conn = mysqli_connect(DB_SERVER, DB_USER, DB_PASSWORD, DB_NAME);
 // check on connection
 if (!$conn) {
-    echo "connect error" . mysqli_connect_error();
+    $_SESSION['errors']= "connect error" . mysqli_connect_error();
 }
 $sql="SELECT * FROM tasks ORDER BY id DESC";
 
@@ -36,6 +36,14 @@ $result=mysqli_query($conn,$sql);
                         <?php
                             echo $_SESSION['success'] ;
                             unset($_SESSION['success']);
+                        ?>
+                    </div>
+                    <?php endif ?>
+                    <?php if (isset($_SESSION['errors'])): ?>
+                    <div class='alert alert-danger text-center'>
+                        <?php
+                            echo $_SESSION['errors'] ;
+                            unset($_SESSION['errors']);
                         ?>
                     </div>
                     <?php endif ?>

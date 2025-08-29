@@ -9,10 +9,18 @@ if (!$conn) {
 
 if ($_SERVER['REQUEST_METHOD'] == "POST" && isset($_POST['task_id'])) {
     $task_id = $_POST['task_id'];
-    $sql = "DELETE FROM `tasks` WHERE id =' $task_id'";
-    mysqli_query($conn,$sql);
-    if(mysqli_affected_rows($conn)==1){
-        $_SESSION['success']="data deleted successfully";
+
+    $sql = "SELECT * FROM `tasks` WHERE id ='$task_id'";
+    $result = mysqli_query($conn, $sql);
+    $row = mysqli_fetch_row($result);
+    if (!$row) {
+        $_SESSION['errors']="data not exists";
+    }else{
+    $sql = "DELETE FROM `tasks` WHERE id ='$task_id'";
+    $result = mysqli_query($conn, $sql);
+    if (mysqli_affected_rows($conn) == 1) {
+        $_SESSION['success'] = "data deleted successfully";
     }
+}
     header("location:../index.php");
 }
