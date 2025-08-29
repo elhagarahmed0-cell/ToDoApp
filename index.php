@@ -73,7 +73,9 @@ $result=mysqli_query($conn,$sql);
                                     <button type="submit" class=" btn btn-danger d-flex-inline "><i
                                             class="fa-solid fa-trash-can"></i></button>
                                 </form>
-                                <a href="#" class="btn btn-info"><i class="fa-solid fa-edit"></i> </a>
+                                <a href="views/edit.php?task_id=<?=$row['id']?>" class="btn btn-info"><i
+                                        class="fa-solid fa-edit"></i>
+                                </a>
                             </td>
                         </tr>
                         <?php endwhile?>
